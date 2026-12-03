@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{pdftitle={How many wall directions does an isotropic periodic plate foam need?},pdfauthor={Yusuke Saito},colorlinks=true,urlcolor=blue}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\op}{\mathrm{op}}\newcommand{\avg}[1]{\langle #1\rangle}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}{\LARGE\bfseries How many wall directions does an\\ isotropic periodic plate foam need?}\\[10pt]{\large Yusuke Saito}\\3 December 2026\end{center}
+\begin{abstract}
+A three-dimensional closed-cell architecture made of complete parallel plate stacks needs seven different normal lines to produce exactly isotropic linear membrane elasticity in a translation-periodic arrangement. Six directions can approach the same normalized stiffness tensor arbitrarily closely. Five cannot. At six, isotropy forces an irrational projective cross ratio of wall normals, whereas periodicity requires rationality in a reciprocal-lattice basis. A sequence of six-family equal-thickness structures gives an explicit approximation error. Within this cyclic design family, consecutive Fibonacci indices uniquely minimize the error under a fixed bound on integer wall-normal components.
+\end{abstract}
+\section{Question and model}
+Wang, Groen and Sigmund identified seven plate sets as the likely minimum for periodic designs approaching optimal isotropic stiffness \cite[Sec.~2]{wgs}. Their paper treats a broad range of prescribed loadings. We study the full normalized isotropic membrane tensor and use operator-norm convergence to give a precise meaning to arbitrary approximation. The seven-direction cubic--diagonal design is known \cite{berger,wgs}, as is a six-direction quasiperiodic solution \cite{ws}.
+
+A family consists of complete, parallel, equally spaced flat plates. The opposite normals $n$ and $-n$ specify the same wall direction. The union has a rank-three lattice of translation periods. The plates have common isotropic material properties. Within family $i$ the thickness is $t_i>0$ and the spacing is $d_i>0$. The material weight $w_i$ is proportional to $t_i/d_i$ and $\sum_iw_i=1$. We work in the infinitesimal, dilute membrane model with bonded walls, negligible intersection volumes and negligible gas-pressure response. Stiffness per unit nominal material fraction is compared throughout. Full walls spanning three independent normals bound each void component between the faces of a parallelepiped.
+
+\medskip\noindent\textbf{Theorem.} The least number of distinct normal lines for exact isotropy is seven. The least number of directions sufficient to approximate this target to arbitrary accuracy is six. Both upper bounds have bounded chambers. The six-family approximants may use common wall thickness. The lower bounds permit independently chosen weights, spacings and all oblique period cells.
+
+\section{From membrane strain to a moment operator}
+For unit normal $n$ and symmetric macroscopic strain $H$, set $P=I-nn^{\mathsf T}$. The energy per unit wall volume is
+\[
+ Q_n(H)=\mu\|PHP\|_F^2+\tfrac{\lambda_2}{2}(\tr(PH))^2
+\]
+with stable plane-stress constants $\mu>0$ and $\mu+\lambda_2>0$. The normalized effective energy is exactly $\avg{Q_n(H)}=\sum_iw_iQ_{n_i}(H)$. Each complete plate has two linearly independent tangential periods. A periodic displacement correction integrates to zero mean tangential gradient on each plate's period torus. Convexity bounds its energy below by the energy at its mean strain. The affine displacement attains that value on every plate and agrees across their intersections.
+
+Let $D=\avg{nn^{\mathsf T}}$ and $C(H)=\avg{(n^{\mathsf T}Hn)nn^{\mathsf T}}$ on the six-dimensional inner-product space $\mathrm{Sym}(3)$ of symmetric matrices, with $H:K=\tr(HK)$. Polarizing the energy with $I,H$ yields $(\mu+\lambda_2)(\tr H-D:H)$. Under isotropy, this vanishes on traceless $H$, so $D=I/3$. The only remaining direction-dependent part of the quadratic energy is $(\mu+\lambda_2/2)\avg{(n^{\mathsf T}Hn)^2}$ with positive coefficient. A fully symmetric isotropic fourth moment evaluates to a multiple of $|x|^4$ on $x^{\otimes4}$, and double contraction fixes the multiple since $\avg{|n|^4}=1$. Consequently the energy is isotropic exactly when
+\begin{equation} C=C_*,\qquad C_*(H)=(\tr(H)I+2H)/15 .\label{eq:target}\end{equation}
+Indeed $C=C_*$ also gives $D=C(I)=I/3$. This target gives the known optimal isotropic membrane energy \cite{berger,ws}.
+
+\paragraph{At most five families.} Each family contributes a rank-one positive operator to $C$. If there are fewer than six, take unit $H$ in its kernel. The eigenvalues of $C_*$ on scalar and traceless matrices are $1/3$ and $2/15$, respectively. Hence $\|C-C_*\|_{\op}\ge\|C_*H\|_F\ge2/15$. Here the norm is induced by the Frobenius norm on $\mathrm{Sym}(3)$. The parameter space of five directions and normalized weights (allowing zero weights) is compact. Since the elastic energy depends continuously on these parameters, \eqref{eq:target} also precludes convergence to the target energy with five or fewer families.
+\section{The obstruction at six}
+Suppose $C=C_*$ using six lines. Set $U_i=n_i n_i^{\mathsf T}$ and $V_i=\sqrt{w_i}\,C_*^{-1/2}U_i$. The identity $\sum_i V_i\otimes V_i=I_{\mathrm{Sym}(3)}$ means that the square matrix with these six columns is orthogonal. Direct inversion gives
+\[
+ U_i:C_*^{-1}U_j=\tfrac{15}{2}(n_i\cdot n_j)^2-\tfrac32 .
+\]
+The diagonal Gram entries force $w_i=1/6$, and the off-diagonal entries force $|n_i\cdot n_j|=1/\sqrt5$. This is the six-axis configuration of the icosahedron, related to the classical tight spherical design \cite{dgs}. We derive its periodicity obstruction directly.
+
+\paragraph{Projection of the other five lines.} Fix one normal $n_0$ and orient the remaining normals to have positive product with it. In $n_0^\perp$ their orthogonal projections have the same length $2/\sqrt5$. The normalized projections have pairwise products $(\sqrt5-1)/4$ or $(-\sqrt5-1)/4$, the cosines of $72^\circ$ and $144^\circ$. Relative to any one projection, the four others occupy the four distinct angular positions $\pm72^\circ,\pm144^\circ$. They form a regular pentagon. Write $v_0,v_1,v_2,v_3$ for four consecutive vertices as vectors based at its center, and $[u,v]$ for the determinant in a basis of the projected plane. Then
+\[
+ R=\frac{[v_0,v_2][v_1,v_3]}{[v_0,v_1][v_2,v_3]}
+ =\frac{\sin^2(144^\circ)}{\sin^2(72^\circ)}
+ =(3-\sqrt5)/2 .
+\]
+The ratio is unchanged by any basis change and by independent scaling of the representatives. It is therefore a projective invariant of the four lines in the quotient $\mathbb R^3/\mathbb Rn_0$.
+
+\paragraph{Rationality in an oblique period cell.} Write the period vectors as columns of $L$. Each translation preserves the normal of every plate and maps it to another plate in the same family. Thus $L^{\mathsf T} n_i/d_i$ is integral. Every normal line has rational coordinates in the reciprocal basis $L^{-\mathsf T}$. A rational vector space quotiented by a rational line has a rational basis, so in the quotient the four projected rational lines give a rational bracket ratio. Orthogonal projection simply realizes this same real quotient in another basis. The irrational value computed above contradicts periodicity, regardless of the original lattice angles or relative plate spacings.
+
+\section{Seven families for equality, six for convergence}
+\paragraph{Seven.} Use the three coordinate lines with weight $2/15$ per line, and the four body diagonals of a cube with weight $3/20$ per line. These are the previously studied cubic--diagonal directions \cite{berger,wgs}. Sign symmetry eliminates odd coordinate moments. For normalized $n$ and any $i\ne j$,
+\[
+ \avg{n_i^4}=2/15+(3/5)/9=1/5,\qquad
+ \avg{n_i^2n_j^2}=(3/5)/9=1/15.
+\]
+Hence $C=C_*$. With primitive integer normal $m$ take the planes $m\cdot x\in\mathbb Z$. They are periodic under $\mathbb Z^3$ with spacing $1/\|m\|$. Thickness $t_i$ proportional to $w_i/\|m_i\|$ gives the desired weights. The coordinate walls already bound all chambers by cubes.
+
+\paragraph{Six.} Choose coprime positive integers $p,q$. The two normals $(0,q,\pm p)$ and their cyclic coordinate permutations give six integer directions of equal length $\sqrt{p^2+q^2}$. The integer-level stacks with common thickness have equal weights, rank-three periods and bounded chambers. One finds $D=I/3$. Write $s=p^2+q^2$. The mixed moment error is
+\[
+ \delta=\avg{n_1^2n_2^2}-1/15
+ =\frac{p^2 q^2}{3s^2}-\frac1{15}
+ =-\frac{(p^2-pq-q^2)(p^2+pq-q^2)}{15s^2}.
+\]
+The diagonal fourth-moment error is $-2\delta$. Thus $C-C_*$ has eigenvalue $0$ on the trace, $-3\delta$ on traceless diagonal matrices and $2\delta$ on symmetric matrices with zero diagonal. Its operator norm is $3|\delta|$.
+
+For consecutive Fibonacci numbers $p=F_{j+1},q=F_j$, the first polynomial factor is $\pm1$ because $(p,q)\mapsto(p+q,p)$ negates it. Since $p/q\to(1+\sqrt5)/2$, the exact operator error decays as $O(q^{-2})$. The corresponding normalized membrane tensors converge. No individual periodic member of this sequence achieves equality.
+
+\begin{center}\begin{tabular}{@{}rrrl@{}}\toprule
+$p$ & $q$ & $\|C-C_*\|_{\op}$ & Approximate value\\\midrule
+2&1&$1/25$&0.040000\\
+3&2&$11/845$&0.013018\\
+8&5&$79/39605$&0.001995\\
+13&8&$209/271445$&0.000770\\\bottomrule\end{tabular}\end{center}
+These errors compare normalized fourth-moment operators. They do not directly measure a percentage loss in tensile stiffness.
+
+For an isotropic wall material of Poisson ratio $\nu$, the membrane constants satisfy $\lambda_2=2\mu\nu/(1-\nu)$. The normalized target energy has shear coefficient $(7\mu+\lambda_2)/15$ and a positive bulk coefficient. The second moment of the cyclic family already equals $I/3$. Hence the energy discrepancy vanishes on scalar strains, and only $(\mu+\lambda_2/2)\,H:(C-C_*)H$ remains. The largest discrepancy is attained on a traceless diagonal strain. Relative to the target energy $W_*(H)$, this gives
+\[
+ \max_{H\ne0}\frac{|W(H)-W_*(H)|}{W_*(H)}
+ =\frac{15}{7-5\nu}\|C-C_*\|_{\op}.
+\]
+For $p:q=13:8$ and $\nu=1/3$ it is approximately $0.21655\%$ over all infinitesimal strains.
+
+\section{Optimal integer normals under a height budget}
+For the six equally weighted cyclic families above, impose $1\le q\le p\le H$ with $H$ an integer and $\gcd(p,q)=1$. The unique minimizer of the operator error is the last consecutive Fibonacci pair $(p,q)=(F_{j+1},F_j)$ with $p\le H$ (begin with $(1,1),(2,1),(3,2),\ldots$). This theorem optimizes only the displayed cyclic family.
+
+To see this, consider the reduced slope $u=q/p$. Its mixed moment is $u^2/[3(1+u^2)^2]$, strictly increasing for $0<u\le1$ and equal to $1/15$ only at $\alpha=(\sqrt5-1)/2$. When $H=1$ only $(1,1)$ is admissible. For $H\ge2$, the last two admissible Fibonacci slopes bracket $\alpha$. Indeed they are iterates of the decreasing map $u\mapsto1/(1+u)$ with fixed point $\alpha$, starting at $1$. Write these consecutive slopes in increasing order as $a/b<c/d$. Their cross determinant $bc-ad$ equals one by the Fibonacci recursion. A reduced fraction $r/s$ strictly between them has $br-as\ge1$ and $cs-dr\ge1$. Consequently
+\[
+ s=d(br-as)+b(cs-dr)\ge b+d=F_{j+2}>H .
+\]
+The monotonicity on each side of $\alpha$ therefore reduces the choice to the two bracket endpoints.
+
+On any Fibonacci pair write $B=p^2+pq-q^2$ and $D=p^2+q^2$. Its error is $B/(5D^2)$ because $|p^2-pq-q^2|=1$. The ratios $p/q$ of these pairs lie in $[1,2]$, which gives $1/2\le B/D\le1$. The next pair $(p+q,p)$ has $D'=2D+q(2p-q)>2D$. Its error is at most $1/(5D')<1/(10D)$, while the current error is at least $1/(10D)$. Thus the later endpoint wins strictly. Finally $p\le H<p+q\le2p$ and $p^2\le D\le2p^2$, which gives optimum error $\Theta(H^{-2})$. For instance the optimum is $8:5$ for $8\le H\le12$ and $13:8$ for $13\le H\le20$.
+
+\section{Relation to previous work and physical limits}
+The seven-direction minimum applies to exact rotational invariance in periodic space. The minimum is six if only an arbitrarily small error in normalized tensor norm is prescribed. The latter tolerance is different from a deficit in a particular multi-loading compliance objective. The 2019 study of periodic trusses \cite{bars}, the exact quasiperiodic icosahedral solution \cite{ws}, and earlier sharp membrane structures \cite{berger,wgs} supply the context. Singh and coauthors obtained six-plate orientations in a clipped cell and used reflections to assemble specimens \cite{singh}. A reflected wall that changes normal across the boundary is not one global family of complete planes.
+
+These thresholds address thin, flat, space-spanning plates. The analysis gives neither the finite-thickness response of such an array nor the gas stiffness of its chambers, and it does not address curved walls, plastic yielding, buckling or collapse. The exact and approximate constructions specify geometry and infinitesimal membrane elasticity. No measurements on a manufactured sample are reported. This unrefereed note makes no claim to have independently established historical priority.
+
+\begin{thebibliography}{9}
+\bibitem{berger} J. B. Berger, H. N. G. Wadley and R. M. McMeeking, Mechanical metamaterials at the theoretical limit of isotropic elastic stiffness, \emph{Nature} \textbf{543} (2017), 533--537. \href{https://doi.org/10.1038/nature21075}{doi:10.1038/nature21075}.
+\bibitem{bars} Y. Wang, J. P. Groen and O. Sigmund, Simple optimal lattice structures for arbitrary loadings, \emph{Extreme Mechanics Letters} \textbf{29} (2019), 100447. \href{https://doi.org/10.1016/j.eml.2019.03.004}{doi:10.1016/j.eml.2019.03.004}.
+\bibitem{ws} Y. Wang and O. Sigmund, Quasiperiodic mechanical metamaterials with extreme isotropic stiffness, \emph{Extreme Mechanics Letters} \textbf{34} (2020), 100596. \href{https://doi.org/10.1016/j.eml.2019.100596}{doi:10.1016/j.eml.2019.100596}.
+\bibitem{wgs} Y. Wang, J. P. Groen and O. Sigmund, Plate microstructures with extreme stiffness for arbitrary multi-loadings, \emph{Computer Methods in Applied Mechanics and Engineering} \textbf{381} (2021), 113778. \href{https://doi.org/10.1016/j.cma.2021.113778}{doi:10.1016/j.cma.2021.113778}.
+\bibitem{dgs} P. Delsarte, J. M. Goethals and J. J. Seidel, Spherical codes and designs, \emph{Geometriae Dedicata} \textbf{6} (1977), 363--388. \href{https://doi.org/10.1007/BF03187604}{doi:10.1007/BF03187604}.
+\bibitem{singh} M. K. Singh, D. K. J. Lim, A. W. H. Cheong, A. W. K. Kong and C. Q. Lai, Derivation of novel isotropic metamaterials at the Hashin Shtrikman stiffness limit enabled by physics informed neural networks, preprint (2026). \href{https://arxiv.org/abs/2611.02622}{arXiv:2611.02622}.
+\end{thebibliography}
+\end{document}

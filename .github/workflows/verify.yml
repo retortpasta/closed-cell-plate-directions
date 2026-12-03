@@ -1,0 +1,56 @@
+name: Verify the closed-cell plate model
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Check tensor components, geometry and integer optima
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python3 -B verify.py
+      - run: python3 -B model.py --max-index 20
+      - name: Rebuild the figure and compare to the tracked SVG
+        run: |
+          node figures/threshold.mjs
+          git diff --exit-code -- figures/threshold.svg
+  paper:
+    name: Typeset and publish the research note
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Install TeX and PDF inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended poppler-utils
+      - name: Typeset the manuscript and check its text
+        working-directory: paper
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct -- main.tex)"
+          export FORCE_SOURCE_DATE=1
+          pdflatex -halt-on-error -interaction=batchmode main.tex || { cat main.log; exit 1; }
+          pdflatex -halt-on-error -interaction=batchmode main.tex || { cat main.log; exit 1; }
+          if grep -Eq 'undefined references|Citation .* undefined' main.log; then exit 1; fi
+          pdfinfo main.pdf
+          pdftotext main.pdf "$RUNNER_TEMP/plate-paper.txt"
+          grep -q 'Yusuke Saito' "$RUNNER_TEMP/plate-paper.txt"
+          grep -q 'Fibonacci' "$RUNNER_TEMP/plate-paper.txt"
+      - name: Publish the checked PDF
+        run: |
+          git add -- paper/main.pdf
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Publish the verified research PDF'
+            git push origin HEAD:main
+          fi

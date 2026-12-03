@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this repository and the accompanying research note."
+title: "How many wall directions does an isotropic periodic plate foam need?"
+authors:
+  - given-names: Yusuke
+    family-names: Saito
+date-released: 2026-12-03
+repository-code: "https://github.com/retortpasta/closed-cell-plate-directions"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - closed-cell materials
+  - elastic isotropy
+  - periodic plate lattices
+  - Fibonacci approximants
